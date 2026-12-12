@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBJECTION! — The Fifth Amendment Files</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Roboto+Slab:wght@700;900&display=swap');
+:root{--navy:#101b35;--blue:#213d70;--cyan:#51d6d2;--gold:#ffd166;--cream:#fff8e9;--red:#ff5263;--green:#42bd83;--ink:#15213b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#294a78 0,#17294a 38%,#0c1428 100%);font-family:Nunito,Arial,sans-serif;color:var(--ink);padding:22px}
+button{font:900 1rem Nunito;cursor:pointer;border:0;border-radius:12px;padding:13px 18px;transition:.16s transform,.16s filter}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.game{max-width:1020px;margin:auto;background:var(--cream);border:4px solid #f5c95f;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #0008}
+.top{background:linear-gradient(110deg,#152748,#284c7c);color:white;padding:20px 26px;position:relative;overflow:hidden}
+.top:after{content:"§";position:absolute;right:30px;top:-35px;font:190px Georgia;color:#ffffff12;transform:rotate(12deg)}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.brand-icon{font-size:2.4rem;filter:drop-shadow(2px 3px #0005)}h1{font:900 clamp(1.5rem,4vw,2.3rem) 'Roboto Slab',Georgia;margin:0;letter-spacing:.3px}.subtitle{margin:4px 0 0;color:#cde5f7;font-weight:700}
+main{padding:22px 26px 25px}.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.case-pill,.score-pill{border-radius:999px;padding:8px 13px;font-weight:900;font-size:.86rem}.case-pill{background:#e5effb;color:#254b79}.score-pill{background:#fff0bf;color:#7c5500}.progress-wrap{height:10px;background:#e6dfd0;border-radius:20px;overflow:hidden;margin-bottom:18px}.progress{height:100%;width:0;background:linear-gradient(90deg,#4ec9c4,#ffd166);transition:width .4s}
+.scene{border-radius:18px;overflow:hidden;background:linear-gradient(140deg,#263f68,#142744);color:white;position:relative;min-height:265px;display:grid;grid-template-columns:205px 1fr;border:3px solid #314e77;box-shadow:0 8px 0 #d9d0bd;margin-bottom:18px}
+.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 20px,#ffffff08 20px 22px);pointer-events:none}
+.person{display:flex;align-items:center;justify-content:center;font-size:6.2rem;position:relative;z-index:1;background:linear-gradient(160deg,#355c8c,#1a3155);border-right:2px solid #ffffff20;text-shadow:0 8px 0 #0003}
+.person.pop{animation:pop .35s ease}@keyframes pop{0%{transform:translateY(10px) scale(.85)}70%{transform:translateY(-4px) scale(1.04)}100%{transform:none}}
+.dialogue-area{padding:23px 25px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.nameplate{display:inline-block;align-self:flex-start;background:var(--gold);color:#362b18;font-weight:900;padding:6px 13px;border-radius:7px 7px 7px 0;box-shadow:3px 3px 0 #0004;margin-bottom:13px}
+.dialogue{font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.6;font-weight:700}.hintline{font-size:.83rem;color:#c7d8ed;margin-top:12px}
+.card{background:white;border:2px solid #e6dece;border-radius:16px;padding:18px;margin-top:15px;box-shadow:0 4px 0 #e5ddcf}
+.card-head{display:flex;align-items:center;gap:9px;font:900 1.12rem 'Roboto Slab',Georgia;margin:0 0 9px}.question{font-size:1.08rem;font-weight:900;line-height:1.45;margin:0 0 14px}
+.answers{display:grid;grid-template-columns:1fr;gap:9px}.answer{display:flex;align-items:center;gap:12px;text-align:left;background:#edf3fb;color:#1a3559;border:2px solid #d5e0ef;border-radius:12px;padding:13px 15px;font-weight:900}.answer .letter{width:30px;height:30px;flex:none;border-radius:9px;background:#284e7d;color:white;display:grid;place-items:center}.answer.correct{background:#e4f8ed;border-color:#48b984}.answer.wrong{background:#fff0ee;border-color:#ff8d85}.answer:disabled{cursor:default;transform:none}
+.feedback{margin-top:14px;padding:15px;border-radius:12px;line-height:1.55;font-weight:700;background:#e8f7ee;border:2px solid #9bd8b5}.feedback.bad{background:#fff2eb;border-color:#f3b49c}.feedback strong{display:block;font:900 1rem 'Roboto Slab';margin-bottom:4px}
+.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.evidence,.field-guide{min-height:140px}.evidence-list{display:flex;gap:8px;flex-wrap:wrap}.evidence-item{background:#fff2c9;border:1px solid #e9c96c;border-radius:9px;padding:8px 10px;font-weight:900;font-size:.84rem}.guide-text{font-size:.9rem;line-height:1.5;color:#46536a;margin:0}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:17px}.primary{background:var(--red);color:white;box-shadow:0 4px 0 #a72b3c}.secondary{background:#e8edf5;color:#2a456c}.next{background:#245b83;color:white;box-shadow:0 4px 0 #143955}.next:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.objection{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:5;background:#071020b8;backdrop-filter:blur(4px)}.objection.show{display:flex;animation:fade .15s}@keyframes fade{from{opacity:0}to{opacity:1}}
+.objection span{font:900 clamp(3rem,12vw,8rem) 'Roboto Slab';font-style:italic;color:white;text-shadow:6px 7px 0 #a51f36,-2px -2px 0 var(--gold),2px 2px 0 var(--gold);transform:rotate(-8deg);animation:slam .38s cubic-bezier(.2,1.6,.4,1)}@keyframes slam{from{transform:scale(2.5) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+.menu-intro{font-size:1rem;line-height:1.55;color:#46536a;margin:0 0 16px}.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.case-choice{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#edf3fb;color:#1a3559;border:2px solid #d5e0ef;padding:15px;border-radius:14px;min-height:112px}.case-choice .case-emoji{font-size:2rem;line-height:1.2}.case-choice strong{display:block;font:900 1rem 'Roboto Slab';margin-bottom:5px}.case-choice small{display:block;font-size:.84rem;line-height:1.4;font-weight:700;color:#52617a}.case-choice.done{background:#e4f8ed;border-color:#48b984}.menu-foot{font-size:.82rem;color:#69758a;margin-top:14px}.end{text-align:center;padding:12px 5px}.end .trophy{font-size:4rem}.end h2{font:900 2rem 'Roboto Slab';margin:8px}.end p{line-height:1.6}
+footer{background:#f0e9d9;padding:12px 22px;text-align:center;color:#666;font-size:.78rem}
+@media(max-width:650px){.case-grid{grid-template-columns:1fr}body{padding:8px}.scene{grid-template-columns:100px 1fr;min-height:235px}.person{font-size:3.6rem}.dialogue-area{padding:16px}.lower{grid-template-columns:1fr}main{padding:15px}.top{padding:16px}.brand-icon{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="game">
+<header class="top"><div class="brand"><div class="brand-icon">⚖️</div><div><h1>OBJECTION!</h1><p class="subtitle">The Fifth Amendment Files • A courtroom adventure</p></div></div></header>
+<main>
+<section class="card" id="menuScreen"><h2 class="card-head">🗃️ Choose your case</h2><p class="menu-intro">Five separate courtroom mysteries are waiting. Pick a file, study the evidence, and make the right constitutional argument. You can play the cases in any order.</p><div class="case-grid" id="caseGrid"></div><p class="menu-foot" id="menuProgress">0 of 5 cases completed</p></section>
+<div id="playScreen" style="display:none">
+<div class="hud"><span class="case-pill" id="caseLabel">📂 CASE 01 / 05</span><span class="score-pill" id="score">⭐ 0 points</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<section class="scene"><div class="person" id="portrait">🧑‍🎓</div><div class="dialogue-area"><div class="nameplate" id="speaker">Jordan Lee • The Defendant</div><div class="dialogue" id="dialogue">Your first case is about to begin...</div><div class="hintline" id="hint">Listen carefully. The truth is in the details.</div></div></section>
+<section class="card" id="quizCard"><h2 class="card-head" id="qTitle">🔎 Your first move</h2><p class="question" id="question"></p><div class="answers" id="answers"></div><div id="feedback"></div></section>
+<div class="lower">
+<section class="card evidence"><h2 class="card-head">🗂️ Evidence locker</h2><div class="evidence-list" id="evidence"></div></section>
+<section class="card field-guide"><h2 class="card-head">📘 Attorney field guide</h2><p class="guide-text" id="note"></p></section>
+</div>
+<div class="actions"><button class="secondary" id="restart">↩ Case menu</button><button class="next" id="next" disabled>Finish case ➜</button></div>
+</div>
+</main>
+<footer>Made for a class project • Educational content about the U.S. Constitution, not legal advice.</footer>
+</div>
+<div class="objection" id="objection"><span>OBJECTION!</span></div>
+<script>
+const cases=[
+{speaker:"Jordan Lee • The Defendant",face:"🧑‍🎓",intro:"The trophy from Westview High has vanished! The prosecutor says you should assume Jordan is guilty because they stayed quiet during police questioning. Jordan turns to you for help.",hint:"CASE FILE: The missing trophy",question:"What Fifth Amendment protection should you bring up?",answers:[
+["Protection against self-incrimination","Yes! The Fifth Amendment protects people from being compelled to testify against themselves in a criminal case. Jordan's choice to remain silent is not, by itself, proof of guilt.",1],
+["The right to a speedy trial","Not this time. The speedy-trial guarantee is in the Sixth Amendment. Look for the protection about being forced to speak against yourself.",0],
+["Protection against unreasonable searches","That is mainly the Fourth Amendment. This case is about questioning and compelled statements.",0]],evidence:["📝 Interview notes","🔐 Locked trophy case"],note:"SELF-INCRIMINATION — The government generally cannot force a person to give testimonial evidence against themselves in a criminal case. The right to remain silent is closely connected to this protection."},
+{speaker:"Maya Chen • The Witness",face:"🕵️‍♀️",intro:"A witness says school officials took Jordan's laptop and suspended them without explaining the accusation or giving them a chance to respond. You suspect the process was unfair.",hint:"NEW CLUE: No fair hearing",question:"Which Fifth Amendment principle says the federal government must follow fair legal procedures before taking life, liberty, or property?",answers:[
+["Due Process","That's it! The Due Process Clause requires fair legal procedures before the federal government deprives a person of life, liberty, or property.",1],
+["Double jeopardy","Double jeopardy is about being prosecuted or punished twice for the same offense, not whether procedures are fair.",0],
+["Grand jury indictment","A grand jury screens certain serious federal criminal charges. It is not the general rule about fair procedures.",0]],evidence:["💻 Seized laptop receipt","📄 Suspension notice"],note:"DUE PROCESS — The Fifth Amendment limits the federal government: it cannot deprive a person of life, liberty, or property without due process of law. The Fourteenth Amendment applies due process protections against state governments."},
+{speaker:"Assistant Prosecutor Vale",face:"🧑‍⚖️",intro:"Plot twist! The court already tried Jordan for the trophy theft and found them not guilty. The prosecutor now wants to bring the same charge again, hoping for a different outcome.",hint:"NEW CLUE: A second prosecution?",question:"Which Fifth Amendment protection is designed to prevent this?",answers:[
+["Double jeopardy","Correct! The Double Jeopardy Clause generally protects a person from being tried or punished twice for the same offense after jeopardy has attached.",1],
+["Due process","Due process is about fair procedures. The specific protection against a second prosecution is double jeopardy.",0],
+["Just compensation","That applies when private property is taken for public use. It does not address repeat trials.",0]],evidence:["⚖️ First trial verdict","📬 Second charge notice"],note:"DOUBLE JEOPARDY — Generally, the government cannot put someone in jeopardy twice for the same offense. The legal rule has details and exceptions, including separate sovereigns in some circumstances."},
+{speaker:"Court Clerk Rivera",face:"📚",intro:"The prosecutor's office has a new question: for certain serious federal crimes, what must generally happen before the government can proceed with a prosecution? The Constitution has a special screening step.",hint:"NEW CLUE: Who reviews the charge?",question:"What does the Fifth Amendment require for capital or otherwise infamous federal crimes (with constitutional exceptions)?",answers:[
+["A grand-jury indictment","Exactly! The Fifth Amendment generally requires a grand-jury indictment for capital or otherwise infamous crimes under federal jurisdiction, subject to exceptions such as cases in the armed forces.",1],
+["A vote by the entire jury that decides guilt","A grand jury decides whether there is enough basis to bring charges. It does not decide whether the accused is guilty at trial.",0],
+["Permission from the mayor","A mayor does not replace the constitutional grand-jury process for covered federal charges.",0]],evidence:["📜 Draft indictment","🖋️ Clerk's notes"],note:"GRAND JURY — The Fifth Amendment requires a grand-jury indictment for capital or otherwise infamous crimes under federal jurisdiction, with exceptions. The Supreme Court has not applied this federal grand-jury requirement to the states in the same way."},
+{speaker:"Avery Brooks • Property Owner",face:"🏡",intro:"Final case! The city wants to take Avery's private land to build a public road. Taking property for public use can be allowed, but the city says it plans to pay Avery nothing.",hint:"FINAL CLUE: The land deal",question:"What does the Fifth Amendment require when private property is taken for public use?",answers:[
+["Just compensation","You nailed it! The Takings Clause says private property shall not be taken for public use without just compensation.",1],
+["A grand jury trial","Grand juries concern certain criminal charges. This is a property-rights issue.",0],
+["The owner can never lose the land","Government can sometimes take private property for public use through eminent domain, but it must provide just compensation.",0]],evidence:["🗺️ Public road plan","💵 Compensation offer: $0"],note:"TAKINGS CLAUSE — The government may take private property for public use through eminent domain, but it must provide just compensation. The Constitution does not say the government can never take property."}
+];
+let index=0,score=0,locked=false,totalScore=0;
+const completed=new Set();
+const el=id=>document.getElementById(id);
+function buildMenu(){
+ el("caseGrid").innerHTML="";
+ cases.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="case-choice"+(completed.has(i)?" done":"");
+  const titles=["The Missing Trophy","The Seized Laptop","The Second Trial","The Secret Indictment","The City's Land Grab"];
+  const summaries=["A suspect stayed silent. Does that mean guilt?","Was the government fair before taking property?","Can someone face the same charge again?","Who decides whether certain federal charges move forward?","Can the city take private land without paying?"];
+  b.innerHTML=`<span class="case-emoji">${["🏆","💻","⚖️","📜","🏡"][i]}</span><span><strong>Case ${i+1}: ${titles[i]}</strong><small>${summaries[i]}${completed.has(i)?" • ✓ COMPLETED":""}</small></span>`;
+  b.onclick=()=>startCase(i);
+  el("caseGrid").appendChild(b);
+ });
+ el("menuProgress").textContent=`${completed.size} of 5 cases completed • ${totalScore} total points earned`;
+}
+function showMenu(){
+ el("menuScreen").style.display="block";el("playScreen").style.display="none";
+ el("score").textContent=`⭐ ${totalScore} total points`;
+ buildMenu();
+}
+function startCase(which){
+ index=which;score=0;
+ el("menuScreen").style.display="none";el("playScreen").style.display="block";
+ el("next").onclick=finishCase;
+ render();
+}
+function render(){
+ locked=false;let c=cases[index];
+ el("caseLabel").textContent=`📂 CASE ${String(index+1).padStart(2,"0")} / 05`;
+ el("score").textContent=`⭐ ${score} case points`;
+ el("progress").style.width="0%";
+ el("speaker").textContent=c.speaker;el("portrait").textContent=c.face;el("portrait").classList.remove("pop");void el("portrait").offsetWidth;el("portrait").classList.add("pop");
+ el("dialogue").textContent=c.intro;el("hint").textContent=c.hint;
+ el("qTitle").textContent="🔎 Make your argument";
+ el("question").textContent=c.question;el("feedback").innerHTML="";el("next").disabled=true;el("next").textContent="Finish case ➜";
+ el("evidence").innerHTML=c.evidence.map(x=>`<span class="evidence-item">${x}</span>`).join("");el("note").textContent=c.note;
+ el("answers").innerHTML="";
+ c.answers.forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${a[0]}</span>`;b.onclick=()=>choose(i);el("answers").appendChild(b)});
+}
+function choose(i){
+ if(locked)return;locked=true;let c=cases[index],a=c.answers[i],good=a[2]===1;
+ if(good){score+=100;showObjection()}else{score+=10}
+ el("score").textContent=`⭐ ${score} case points`;
+ [...el("answers").children].forEach((b,n)=>{b.disabled=true;if(c.answers[n][2]===1)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
+ el("feedback").className="feedback "+(good?"":"bad");
+ el("feedback").innerHTML=`<strong>${good?"⚡ OBJECTION ACCEPTED! +100 points":"🧩 Not quite — +10 investigation points"}</strong>${a[1]}`;
+ el("next").disabled=false;el("next").textContent="Close case & return to files ➜";
+ el("progress").style.width="100%";
+}
+function showObjection(){let o=el("objection");o.classList.add("show");setTimeout(()=>o.classList.remove("show"),850)}
+function finishCase(){
+ if(!locked)return;
+ if(!completed.has(index)){completed.add(index);totalScore+=score;}
+ el("speaker").textContent="Judge Rivera • Case review";el("portrait").textContent="🏆";
+ el("dialogue").textContent="The court has heard your argument. Review the field guide, then return to the case files to investigate another mystery.";
+ el("hint").textContent="CASE CLOSED — YOU CAN REPLAY THIS FILE OR CHOOSE ANOTHER";
+ el("qTitle").textContent="Case result";el("question").textContent=`You earned ${score} points in this case.`;
+ el("answers").innerHTML="";
+ el("feedback").className="feedback";el("feedback").innerHTML=`<strong>${score===100?"🌟 STRONG DEFENSE!":"⚖️ VERDICT DELIVERED"}</strong>${score===100?"You identified the correct Fifth Amendment protection.":"Review the explanation above and in your field guide. You can replay this case to improve your score."}`;
+ el("next").disabled=false;el("next").textContent="Back to case files";el("next").onclick=showMenu;
+}
+el("restart").onclick=showMenu;
+showMenu();
+</script></body></html>
